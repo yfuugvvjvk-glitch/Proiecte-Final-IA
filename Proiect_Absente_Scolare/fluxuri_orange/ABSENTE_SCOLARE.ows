@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scheme version="2.0" title="Absențe școlare - risc de scădere la purtare" description="Flux unic. Datele demo sunt deja încărcate. Modifică datele în Excel, rulează ACTUALIZEAZA_DATE.bat, apoi apasă Apply în Test &amp; Score.">
+	<nodes>
+		<node id="0" name="owfile" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="1. Date elevi (360 rânduri)" position="(40, 60)" />
+		<node id="1" name="owtable" qualified_name="Orange.widgets.data.owtable.OWTable" project_name="Orange3" version="" title="2. Tabelul de date" position="(280, 40)" />
+		<node id="2" name="owdistributions" qualified_name="Orange.widgets.visualize.owdistributions.OWDistributions" project_name="Orange3" version="" title="3. Distribuția riscului" position="(280, 200)" />
+		<node id="3" name="owdatainfo" qualified_name="Orange.widgets.data.owdatainfo.OWDataInfo" project_name="Orange3" version="" title="4. Informații despre date" position="(280, 350)" />
+		<node id="4" name="owselectcolumns" qualified_name="Orange.widgets.data.owselectcolumns.OWSelectAttributes" project_name="Orange3" version="" title="5. Alege variabilele și ținta" position="(500, 60)" />
+		<node id="5" name="owimpute" qualified_name="Orange.widgets.data.owimpute.OWImpute" project_name="Orange3" version="" title="6. Completează valorile lipsă" position="(700, 60)" />
+		<node id="6" name="owcontinuize" qualified_name="Orange.widgets.data.owcontinuize.OWContinuize" project_name="Orange3" version="" title="7. Transformă variabilele categorice" position="(900, 60)" />
+		<node id="7" name="owpreprocess" qualified_name="Orange.widgets.data.owpreprocess.OWPreprocess" project_name="Orange3" version="" title="8. Normalizează datele" position="(1100, 60)" />
+		<node id="8" name="owrank" qualified_name="Orange.widgets.data.owrank.OWRank" project_name="Orange3" version="" title="9. Importanța variabilelor" position="(1100, 230)" />
+		<node id="9" name="owtestandscore" qualified_name="Orange.widgets.evaluate.owtestandscore.OWTestAndScore" project_name="Orange3" version="" title="10. Test &amp; Score (5 fold-uri)" position="(1450, 60)" />
+		<node id="10" name="owlogisticregression" qualified_name="Orange.widgets.model.owlogisticregression.OWLogisticRegression" project_name="Orange3" version="" title="Logistic Regression" position="(1240, -70)" />
+		<node id="11" name="owknn" qualified_name="Orange.widgets.model.owknn.OWKNNLearner" project_name="Orange3" version="" title="kNN (k=5)" position="(1240, 20)" />
+		<node id="12" name="owrandomforest" qualified_name="Orange.widgets.model.owrandomforest.OWRandomForest" project_name="Orange3" version="" title="Random Forest (200 arbori)" position="(1240, 110)" />
+		<node id="13" name="owneuralnetwork" qualified_name="Orange.widgets.model.owneuralnetwork.OWNNLearner" project_name="Orange3" version="" title="Neural Network MLP 64-32" position="(1240, 200)" />
+		<node id="14" name="owconfusionmatrix" qualified_name="Orange.widgets.evaluate.owconfusionmatrix.OWConfusionMatrix" project_name="Orange3" version="" title="11. Matricea de confuzie" position="(1700, 60)" />
+	</nodes>
+	<links>
+		<link id="0" source_node_id="0" sink_node_id="1" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="1" source_node_id="0" sink_node_id="2" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="2" source_node_id="0" sink_node_id="3" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="3" source_node_id="0" sink_node_id="4" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="4" source_node_id="4" sink_node_id="5" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="5" source_node_id="5" sink_node_id="6" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="6" source_node_id="6" sink_node_id="7" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="7" source_node_id="4" sink_node_id="8" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="8" source_node_id="7" sink_node_id="9" source_channel="Preprocessed Data" sink_channel="Data" enabled="true" source_channel_id="preprocessed_data" sink_channel_id="train_data" />
+		<link id="9" source_node_id="10" sink_node_id="9" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+		<link id="10" source_node_id="11" sink_node_id="9" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+		<link id="11" source_node_id="12" sink_node_id="9" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+		<link id="12" source_node_id="13" sink_node_id="9" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+		<link id="13" source_node_id="9" sink_node_id="14" source_channel="Evaluation Results" sink_channel="Evaluation Results" enabled="true" source_channel_id="evaluations_results" sink_channel_id="evaluation_results" />
+	</links>
+	<annotations />
+	<thumbnail />
+	<node_properties>
+		<properties node_id="0" format="pickle">gASVsQEAAAAAAAB9lCiMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjAxyZWNlbnRfcGF0aHOUXZSMHm9y
+YW5nZXdpZGdldC51dGlscy5maWxlZGlhbG9nc5SMClJlY2VudFBhdGiUk5QpgZR9lCiMB2Fic3Bh
+dGiUjHJDOi9Vc2Vycy90YXRhci9PbmVEcml2ZS9EZXNrdG9wL0RhbnViaXVzTXYvcHJvaWVjdC9V
+bml2ZXJzaXRhdGUvQWkvUHJvaWVjdF9BYnNlbnRlX1Njb2xhcmUvZGF0ZS9hYnNlbnRlX3Njb2Fs
+YS5jc3aUjAZwcmVmaXiUjACUjAdyZWxwYXRolGgMjAV0aXRsZZSMEEFic2VudGUgyJljb2xhcmWU
+jAVzaGVldJRoDIwLZmlsZV9mb3JtYXSUTnViYYwLcmVjZW50X3VybHOUXZSME3NhdmVkV2lkZ2V0
+R2VvbWV0cnmUTowLc2hlZXRfbmFtZXOUfZSMBnNvdXJjZZRLAIwDdXJslGgMjA1kb21haW5fZWRp
+dG9ylH2UjAtfX3ZlcnNpb25fX5RLAYwQY29udGV4dF9zZXR0aW5nc5RdlHUu</properties>
+		<properties node_id="12" format="pickle">gASVGwEAAAAAAAB9lCiMCmF1dG9fYXBwbHmUiIwMY2xhc3Nfd2VpZ2h0lImMEmNvbnRyb2xBcmVh
+VmlzaWJsZZSIjAxpbmRleF9vdXRwdXSUSwCMDGxlYXJuZXJfbmFtZZSMAJSMCW1heF9kZXB0aJRL
+A4wMbWF4X2ZlYXR1cmVzlEsFjBFtaW5fc2FtcGxlc19zcGxpdJRLBYwMbl9lc3RpbWF0b3JzlEvI
+jBNzYXZlZFdpZGdldEdlb21ldHJ5lE6MDXVzZV9tYXhfZGVwdGiUiYwQdXNlX21heF9mZWF0dXJl
+c5SJjBV1c2VfbWluX3NhbXBsZXNfc3BsaXSUiIwQdXNlX3JhbmRvbV9zdGF0ZZSIjAtfX3ZlcnNp
+b25fX5RLAXUu</properties>
+		<properties node_id="13" format="pickle">gASV2gAAAAAAAAB9lCiMEGFjdGl2YXRpb25faW5kZXiUSwOMC2FscGhhX2luZGV4lEsBjAphdXRv
+X2FwcGx5lIiMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjBNoaWRkZW5fbGF5ZXJzX2lucHV0lIwHNjQs
+IDMyLJSMDGxlYXJuZXJfbmFtZZSMAJSMDm1heF9pdGVyYXRpb25zlE24C4wKcmVwbGljYWJsZZSI
+jBNzYXZlZFdpZGdldEdlb21ldHJ5lE6MDHNvbHZlcl9pbmRleJRLAowLX192ZXJzaW9uX1+USwJ1
+Lg==</properties>
+	</node_properties>
+	<session_state />
+</scheme>
