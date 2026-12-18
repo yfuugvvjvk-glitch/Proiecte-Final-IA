@@ -1,13 +1,21 @@
 # Proiecte Finale — Inteligență Artificială (Orange Data Mining)
 
-Acest repository conține cele două proiecte realizate pentru disciplina de Inteligență Artificială / Mineritul Datelor, ambele dezvoltate în **Orange Data Mining**.
+Acest repository conține proiectele realizate pentru disciplina de Inteligență Artificială / Mineritul Datelor, ambele dezvoltate în **Orange Data Mining**.
 
 ## 📁 Structura
 
 ```
-├── Boli/                        ← Proiect VECHI
-└── Proiect_Absente_Scolare/     ← Proiect NOU
+├── Boli/                        ← Proiectul VECHI
+└── Proiect_Absente_Scolare/     ← Proiectul NOU
 ```
+
+## 📖 Povestea proiectelor
+
+Am început cu un proiect despre **predicția bolilor de inimă** (`Boli/`). Pe parcurs am decis să abordăm o problemă mai actuală și direct aplicabilă — **absenteismul școlar** — așa că am dezvoltat un al doilea proiect (`Proiect_Absente_Scolare/`), o abordare nouă, orientată pe o problemă reală din administrația școlară.
+
+Ambele proiecte sunt complete și le-am păstrat împreună pentru a putea fi comparate.
+
+---
 
 ## 🫀 Boli/ — Proiectul vechi
 
@@ -20,8 +28,6 @@ Acest repository conține cele două proiecte realizate pentru disciplina de Int
 ## 🏫 Proiect_Absente_Scolare/ — Proiectul nou
 
 **Analiza absențelor școlare și predicția riscului de scădere a notei la purtare.**
-
-O abordare nouă, orientată pe o problemă reală din administrația școlară:
 
 - Ținta: `risc_purtare` (Da/Nu) — regulă legală: 20 absențe nemotivate/an sau 20% pe disciplină
 - 360 elevi, 15 variabile (absențe, scutiri, cereri părinți, context clasă)
